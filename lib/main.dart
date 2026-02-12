@@ -26,11 +26,12 @@ class SendTextPage extends StatefulWidget {
 
 class _SendTextPageState extends State<SendTextPage> {
   final controllerText = TextEditingController();
+  final controllerText2 = TextEditingController();
   final ipAddress = TextEditingController();
   bool loading = false;
 
   Future<void> sendText() async {
-    if (controllerText.text.isEmpty && ipAddress.text.isEmpty) return;
+    if (controllerText.text.isEmpty && controllerText2.text.isEmpty && ipAddress.text.isEmpty) return;
 
     setState(() => loading = true);
 
@@ -40,7 +41,10 @@ class _SendTextPageState extends State<SendTextPage> {
 
       final response = await http.post(
         uri,
-        body: {'msg': controllerText.text.toUpperCase()},
+        body: {
+          'headerTxt': controllerText.text.toUpperCase(),
+          'runningTxt': controllerText2.text.toUpperCase(),
+        },
       );
 
       if (response.statusCode == 200) {
@@ -78,9 +82,18 @@ class _SendTextPageState extends State<SendTextPage> {
             const SizedBox(height: 16),
             TextField(
               controller: controllerText,
-              maxLength: 32,
+              maxLength: 16,
               decoration: const InputDecoration(
-                labelText: 'Text untuk LCD (max 32 char)',
+                labelText: 'Header',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: controllerText2,
+              // maxLength: 32,
+              decoration: const InputDecoration(
+                labelText: 'Running Text',
                 border: OutlineInputBorder(),
               ),
             ),
